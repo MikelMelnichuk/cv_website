@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Melnichuk · ML Engineer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      padding: 20px;
+    }
+
+    /* Floating background circles */
+    .bg-circles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bg-circles span {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 15s infinite ease-in-out;
+    }
+
+    .bg-circles span:nth-child(1) { width: 80px; height: 80px; top: 10%; left: 10%; animation-delay: 0s; }
+    .bg-circles span:nth-child(2) { width: 120px; height: 120px; top: 70%; left: 80%; animation-delay: 2s; }
+    .bg-circles span:nth-child(3) { width: 60px; height: 60px; top: 40%; left: 50%; animation-delay: 4s; }
+    .bg-circles span:nth-child(4) { width: 150px; height: 150px; top: 80%; left: 20%; animation-delay: 6s; }
+    .bg-circles span:nth-child(5) { width: 100px; height: 100px; top: 20%; left: 70%; animation-delay: 8s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.6; }
+      50% { transform: translateY(-30px) rotate(180deg); opacity: 0.3; }
+    }
+
+    /* Glassmorphism card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h1 {
+      color: #fff;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .card .subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+      padding-bottom: 20px;
+    }
+
+    /* section headings */
+    .section-head {
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 30px 0 20px 0;
+      letter-spacing: 0.5px;
+      border-left: 5px solid rgba(255,255,255,0.5);
+      padding-left: 15px;
+    }
+
+    /* tags for skills & languages */
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      padding: 8px 18px;
+      border-radius: 40px;
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: 0.2s;
+    }
+
+    .tag:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.02);
+    }
+
+    /* timeline / entries */
+    .entry {
+      display: flex;
+      flex-direction: row;
+      gap: 24px;                /* ← more space between left/right columns */
+      margin-bottom: 24px;
+      border-bottom: 1px dashed rgba(255,255,255,0.2);
+      padding-bottom: 18px;
+    }
+
+    .entry-left {
+      min-width: 150px;         /* ← slightly wider for extra breathing room */
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .entry-right {
+      flex: 1;
+      color: #fff;
+    }
+
+    .entry-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      color: #fff;
+    }
+
+    .entry-sub {
+      font-weight: 400;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 6px;
+    }
+
+    .entry-desc {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.5;
+    }
+
+    /* about text */
+    .about-text {
+      color: #fff;
+      font-size: 1rem;
+      line-height: 1.7;
+      background: rgba(0,0,0,0.1);
+      padding: 18px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.15);
+      margin-bottom: 20px;
+    }
+
+    /* publication */
+    .publication-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 18px 22px;
+      border-radius: 20px;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-top: 10px;
+    }
+
+    .publication-box p {
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* contact line */
+    .contact-line {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      color: rgba(255,255,255,0.95);
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Skills & Languages panels – with dashed border */
+    .skills-panel {
+      flex: 2;
+      min-width: 250px;
+      border-right: 1px dashed rgba(255, 255, 255, 0.3);
+      padding-right: 25px;
+    }
+
+    .lang-panel {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .skills-panel {
+        border-right: none;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 25px; }
+      .card h1 { font-size: 1.8rem; }
+      .entry { flex-direction: column; }
+      .entry-left { margin-bottom: 8px; }
+      .contact-line { flex-direction: column; align-items: center; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating background circles -->
+  <div class="bg-circles">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- main glass card with CV content -->
+  <div class="card">
+    <h1>👨‍💻 Michael Melnichuk</h1>
+    <div class="contact-line">
+      <span class="contact-item">📍 Moscow, Russian Federation</span>
+      <span class="contact-item">📞 +7-991-290-0500</span>
+      <span class="contact-item">&#128231; mikel.melnichuk@yandex.ru</span>
+    </div>
+    <p class="subtitle">Ph.D. (in progress) Computer Science · Machine Learning Engineer</p>
+
+    <!-- ABOUT ME -->
+    <div class="section-head">📌 About me</div>
+    <div class="about-text">
+      Ph.D. (in progress) Computer Science. Lover of Machine learning. Proudly served in the military. 
+      Professional curious person. Get-it-done attitude. Highly motivated to progress, 
+      able to work autonomously and as part of a team.
+    </div>
+
+    <!-- SKILLS + LANGUAGES with dashed border between them -->
+    <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 20px;">
+      <!-- skills -->
+      <div class="skills-panel">
+        <div class="section-head" style="margin-top: 0;">⚙️ Skills</div>
+        <div class="tag-cloud">
+          <span class="tag">Natural Language Processing</span>
+          <span class="tag">Acoustic Speech Recognition</span>
+          <span class="tag">Pytorch</span>
+          <span class="tag">Tensorflow</span>
+          <span class="tag">MLFlow</span>
+          <span class="tag">Python</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Data Structures & Algorithms</span>
+          <span class="tag">SQL + Elastic Search</span>
+        </div>
+      </div>
+      <!-- languages -->
+      <div class="lang-panel">
+        <div class="section-head" style="margin-top: 0;">🗣️ Languages</div>
+        <div class="tag-cloud">
+          <span class="tag">English</span>
+          <span class="tag">Hebrew</span>
+          <span class="tag">Russian</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- WORK EXPERIENCE -->
+    <div class="section-head">💼 Work experience</div>
+
+    <div class="entry">
+      <div class="entry-left">Dec 2022 – Jan 2025</div>
+      <div class="entry-right">
+        <div class="entry-title">Machine Learning Engineer</div>
+        <div class="entry-sub">Samsung R&D Moscow</div>
+        <div class="entry-desc">Worked on ML systems for predicting hardware failures.</div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-left">Nov 2020 – Dec 2022</div>
+      <div class="entry-right">
+        <div class="entry-title">Machine Learning Engineer</div>
+        <div class="entry-sub">Snapchat Inc.</div>
+        <div class="entry-desc">Worked on NLP (natural language processing) and ASR (acoustic speech recognition) systems.</div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-left">Jul 2020 – Nov 2020</div>
+      <div class="entry-right">
+        <div class="entry-title">Machine Learning Engineer</div>
+        <div class="entry-sub">Voca.ai (Startup, acquired by Snapchat Inc.)</div>
+        <div class="entry-desc">Worked on NLP and ASR systems.</div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-left">Sep 2018 – Jul 2020</div>
+      <div class="entry-right">
+        <div class="entry-title">Team leader</div>
+        <div class="entry-sub">IFD – Cyber Security department</div>
+        <div class="entry-desc">Managed a team of 3 programmers</div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-left">Sep 2015 – Sep 2018</div>
+      <div class="entry-right">
+        <div class="entry-title">Software Engineer</div>
+        <div class="entry-sub">IFD – Cyber Security department</div>
+        <div class="entry-desc">Programmed in C# and Python. Rich experience in algorithms and networking.</div>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section-head">🎓 Education</div>
+    
+    <div class="entry">
+      <div class="entry-left">Sep 2024 – Present</div>
+      <div class="entry-right">
+        <div class="entry-title">Ph.D. (in progress) Computer Science</div>
+        <div class="entry-sub">ITMO University, St Petersburg, Russian Federation</div>
+        <!-- <div class="entry-desc">
+          Thesis: “???”
+        </div> -->
+      </div> 
+    </div>
+
+    <div class="entry">
+      <div class="entry-left">Sep 2017 – Jun 2019</div>
+      <div class="entry-right">
+        <div class="entry-title">M.Sc. in Computer Science</div>
+        <div class="entry-sub">Bar-Ilan University, Ramat-Gan, Israel</div>
+        <div class="entry-desc">
+          Thesis: “Effective Prize Structure for Crowdsourcing” · <a href="https://doi.org/10.1609/hcomp.v5i1.13305 ">Published paper</a> · 
+          Specialization in AI and Machine Learning · Avg. Score: 91
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-left">Sep 2012 – Dec 2015</div>
+      <div class="entry-right">
+        <div class="entry-title">B.Sc. in Computer Science</div>
+        <div class="entry-sub">Bar-Ilan University, Ramat-Gan, Israel</div>
+        <div class="entry-desc">
+          Avg. Score: 88
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-left">Sep 2010 – Jun 2012</div>
+      <div class="entry-right">
+        <div class="entry-title">Practical Engineer – Computer Science</div>
+        <div class="entry-sub">Amal Bet College</div>
+        <div class="entry-desc">Successfully accomplished studies.</div>
+      </div>
+    </div>
+
+    <!-- PUBLICATIONS & VOLUNTEERING -->
+    <div class="section-head">📄 Volunteering</div>
+    <div class="publication-box">
+      <p style="margin-bottom: 8px;"><span style="font-weight: 600; color:white;">Jul 2019 – Jul 2020</span> — Volunteered as Machine Learning Engineer and co-author in Prof. Ido Dagan's NLP lab at Bar-Ilan University.</p>
+      <p>Hands-on experience with cutting-edge NLP models. Main topic: <strong>Multi-Document Summarization</strong> <a href="https://aclanthology.org/2021.conll-1.25.pdf"> Published Paper </a>
+    </div>
+
+    <!-- small spacer -->
+    <div style="text-align: center; margin-top: 35px; color: rgba(255,255,255,0.6); font-size: 0.85rem;">
+      ⚡ Michael Melnichuk ⚡
+    </div>
+  </div>
+
+</body>
+</html>
